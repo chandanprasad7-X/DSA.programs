@@ -1,0 +1,39 @@
+#include <stdio.h>
+#include <stdlib.h>
+struct node
+{
+    int data;
+    struct node *next;
+};
+struct node *head;
+void create_list(){
+    struct node *first=(struct node *)malloc(sizeof(struct node));
+    first->data=10;
+    first->next=NULL;
+    head = first;
+    
+    struct node *second=(struct node *)malloc(sizeof(struct node));
+    second->data=20;
+    second->next=NULL;
+    first->next = second;
+    
+    struct node *third=(struct node *)malloc(sizeof(struct node));
+    third->data=30;
+    third->next=NULL;
+    second->next = third;
+}
+void display_list(){
+    struct node *temp = head;
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+    printf("NULL\n");
+}
+int main()
+{
+    create_list();
+    display_list();
+    return 0;
+    
+}
